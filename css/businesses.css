@@ -23,7 +23,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-1);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 #business-filters .chip {
   min-height: 44px;
@@ -50,6 +50,7 @@
 
 #business-list {
   display: grid;
+  align-content: start; 
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
@@ -70,7 +71,7 @@
 .business-media {
   display: block;
   width: 100%;
-  overflow: hidden; 
+  overflow: hidden;
 }
 .business-pic {
   display: block;
@@ -123,6 +124,33 @@
   margin-inline: auto;
   text-align: center;
   color: var(--color-muted);
+}
+
+#business-sort {
+  display: block;
+  min-height: 36px;
+  margin: 0 0 var(--space-2) auto;
+  padding: 0.3rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+#business-sort[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+#business-sort:active {
+  transform: scale(0.95);
+}
+#business-empty:not(:empty) {
+  margin-bottom: var(--space-2);
 }
 
 @media (hover: hover) {
