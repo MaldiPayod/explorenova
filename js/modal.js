@@ -39,43 +39,31 @@
     element.append(heading, content);
   }
 
-  function makeLink(text, url, newTab) {
+  function makeLink(text, url) {
     const link = document.createElement("a");
     link.className = "modal-link";
     link.textContent = text;
     link.href = url;
-    if (newTab) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     return link;
   }
 
   function fillContact(item) {
-    contact.replaceChildren();
+    fillBlock(contact, "Contact", item.contact);
+    if (!item.website && !item.facebook) return;
 
-    const parts = (item.contact || "").split(" / ").filter(Boolean);
-    contact.hidden = !parts.length && !item.website && !item.facebook;
-    if (contact.hidden) return;
+    if (!item.contact) {
+      const heading = document.createElement("strong");
+      heading.textContent = "Contact";
+      contact.append(heading);
+      contact.hidden = false;
+    }
 
-    const heading = document.createElement("strong");
-    heading.textContent = "Contact";
     const links = document.createElement("div");
     links.className = "modal-links";
-    contact.append(heading);
-
-    parts.forEach((part) => {
-      if (/^[\d+()\s-]{7,}$/.test(part)) {
-        links.append(makeLink("Call " + part, "tel:" + part.replace(/[^\d+]/g, "")));
-      } else {
-        const text = document.createElement("p");
-        text.textContent = part;
-        contact.append(text);
-      }
-    });
-
-    if (item.website) links.append(makeLink("Website \u2197", item.website, true));
-    if (item.facebook) links.append(makeLink("Facebook \u2197", item.facebook, true));
+    if (item.website) links.append(makeLink("Website \u2197", item.website));
+    if (item.facebook) links.append(makeLink("Facebook \u2197", item.facebook));
     contact.append(links);
   }
 

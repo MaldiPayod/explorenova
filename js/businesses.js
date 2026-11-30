@@ -95,7 +95,7 @@
       image: "images/businesses/dcave.jpg",
       info: "D'Cave Flavours is a local eatery offering a variety of delicious meals and beverages. We are committed to providing high-quality food in a comfortable environment. Business Hours: Open Daily, 10:00 AM – 10:00 PM",
       address: "774 Quirino Hwy, Novaliches, Quezon City, Metro Manila",
-      contact: "0917 123 4567",
+      contact: "0917 272 1355",
       website: "",
       facebook: "",
     },
@@ -200,14 +200,14 @@
       facebook: "https://web.facebook.com/wysenovaliches?_rdc=1&_rdr#",
     },
 
-    // OTHER 
+    // OTHER
     {
       id: "other-1",
       name: "Astrotel Hotel",
       category: "other",
       barangay: "General Luis",
       image: "images/businesses/astrotel.jpeg",
-      info: "Astrotel Hotel offers comfortable and convenient accommodation in the heart of Novaliches. Enjoy modern amenities and excellent service to make your stay memorable. Business Hours: Open Daily, 9:00 AM – 6:00 PM",
+      info: "Astrotel Hotel offers comfortable and convenient accommodation in the heart of Novaliches. Enjoy modern amenities and excellent service to make your stay memorable. Business Hours: Open Daily, 24/7.",
       address: "Karen, 233 General Luis, Novaliches Proper, Quezon City, 1123 Metro Manila",
       contact: "0998 510 1000",
       website: "https://astrotel.ph",
@@ -239,9 +239,9 @@
     },
     {
       id: "other-4",
-      name: "Timezone Fairview Terraces 2F",
+      name: "Timezone Fairview Terraces",
       category: "other",
-      barangay: "Novaliches Proper",
+      barangay: "Fairview",
       image: "images/businesses/timezone.jpg",
       info: "Timezone Fairview Terraces offers a unique arcade experience with the latest gaming technology. Business Hours: Open Daily, 11:00 AM – 10:00 PM",
       address: "Ayala Fairview Terraces Novaliches, Ayala Fairview Terraces Quirino Highway, Corner Maligaya St, Novaliches, Quezon City, 1118 Metro Manila",
@@ -293,13 +293,21 @@
   if (!list || !search || !filters) return;
 
   let activeCategory = "all";
+  let sortByName = false;
 
   search.setAttribute("aria-label", "Search a business by name");
 
   const empty = document.createElement("p");
   empty.id = "business-empty";
   empty.setAttribute("role", "status");
-  list.after(empty);
+  list.before(empty);
+
+  const sortButton = document.createElement("button");
+  sortButton.type = "button";
+  sortButton.id = "business-sort";
+  sortButton.textContent = "Sort A–Z";
+  sortButton.setAttribute("aria-pressed", "false");
+  empty.before(sortButton);
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -351,6 +359,9 @@
       return matchesCategory && matchesName;
     });
 
+    // filter() made a copy, so sorting doesn't change the original order
+    if (sortByName) results.sort((a, b) => a.name.localeCompare(b.name));
+
     const cards = results.map(makeCard);
     if (animate) {
       cards.forEach((card, index) => {
@@ -358,11 +369,15 @@
         card.style.animationDelay = Math.min(index, 8) * 45 + "ms";
       });
     }
+    // keeps the page from getting too short and jumping up when there are fewer cards
+    const space = window.innerHeight - list.getBoundingClientRect().top;
+    list.style.minHeight = Math.max(0, space) + "px";
+
     list.replaceChildren(...cards);
     empty.textContent = results.length ? "" : "No business found.";
   }
 
-  search.addEventListener("input", () => render(false)); 
+  search.addEventListener("input", () => render(false)); // no flicker while typing
 
   filters.addEventListener("click", (event) => {
     const chip = event.target.closest(".chip");
@@ -380,5 +395,12 @@
     button.setAttribute("aria-pressed", button.classList.contains("active"));
   });
 
+  sortButton.addEventListener("click", () => {
+    sortByName = !sortByName;
+    sortButton.setAttribute("aria-pressed", sortByName);
+    render(true);
+  });
+
   render(true);
+  list.style.minHeight = ""; 
 })();
