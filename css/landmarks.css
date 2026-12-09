@@ -98,6 +98,57 @@
   font-size: var(--text-sm);
 }
 
+.landmark-media {
+  margin: 0;
+}
+
+.landmark-source {
+  padding: 0.4rem var(--space-2);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-align: right;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.landmark-source a {
+  color: var(--color-muted);
+  text-decoration: underline;
+}
+
+.landmark-source a:hover {
+  color: var(--color-primary);
+}
+
+/* ---------- Google Maps button (matches the business section) ---------- */
+.landmark-map-btn {
+  display: block;
+  margin-top: var(--space-1);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.landmark-map-btn:hover,
+.landmark-map-btn:focus-visible {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.landmark-map-btn:active {
+  transform: scale(0.95);
+}
+
 /* ---------- text ---------- */
 .landmark-body {
   display: flex;
