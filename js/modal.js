@@ -20,6 +20,10 @@
   pictureBox.textContent = "Picture";
   image.after(pictureBox);
 
+  const credit = document.createElement("p");
+  credit.className = "modal-credit";
+  pictureBox.after(credit);
+
   let lastFocused = null;
 
   image.addEventListener("error", () => showImage(false));
@@ -27,6 +31,7 @@
   function showImage(hasImage) {
     image.hidden = !hasImage;
     pictureBox.hidden = hasImage;
+    if (!hasImage) credit.hidden = true; 
   }
 
   function fillBlock(element, label, text) {
@@ -41,14 +46,33 @@
     element.append(heading, content);
   }
 
-  function makeLink(text, url) {
+  function makeLink(text, url, className) {
     const link = document.createElement("a");
-    link.className = "modal-link";
+    link.className = className || "modal-link";
     link.textContent = text;
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return link;
+  }
+
+  
+  function creditLabel(url) {
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      if (host.includes("googleusercontent") || host.includes("google.")) return "Google Maps";
+      if (host.includes("facebook.") || host.includes("fbcdn")) return "Facebook";
+      return host;
+    } catch (error) {
+      return "source";
+    }
+  }
+
+  function fillCredit(item) {
+    credit.replaceChildren();
+    credit.hidden = !(item.image && item.imageCredit);
+    if (credit.hidden) return;
+    credit.append("Photo: ", makeLink(creditLabel(item.imageCredit) + " \u2197", item.imageCredit, "modal-credit-link"));
   }
 
   function fillContact(item) {
@@ -83,6 +107,7 @@
       image.alt = "";
     }
 
+    fillCredit(item);
     fillBlock(info, "About", item.info);
     fillBlock(
       place,
