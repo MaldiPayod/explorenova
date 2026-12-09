@@ -24,7 +24,7 @@
       name: "Quezon City Public Library – Novaliches Branch",
       category: "education",
       barangay: "Novaliches Proper",
-      image: "images/landmarks/qc-library-novaliches.jpg",
+      image: "images/landmarks/qc-library-nova.jpg",
       teaser:
         "The Novaliches branch of the Quezon City Public Library, now housed in Vargas Hall at SB Plaza.",
       info: "The Quezon City Public Library's Novaliches branch (District V) was established on June 10, 2008 under Mayor Sonny Belmonte. Its original three-storey building was the biggest branch library of the QCPL and had a mini-museum and a Booktanical Garden, but it was demolished in 2021 to make way for a twin tower. The branch is now on the 3rd or 4th floor of Vargas Hall, SB Plaza. Activities include storytelling, book fairs, film showings, puppet shows, reading and digital literacy tutorials, library tours and arts and crafts. It is open Monday to Friday, 8:00 AM to 5:00 PM.",
