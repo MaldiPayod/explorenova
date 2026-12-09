@@ -69,20 +69,27 @@
 
 /* ---------- picture ---------- */
 .landmark-img {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--color-border);
 }
 
 .landmark-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1);
+  transform-origin: center;
   transition: transform 0.4s ease;
+  will-change: transform;
 }
 
-.landmark-card:hover .landmark-img img {
-  transform: scale(1.05);
+/* zoom the photo when the mouse is anywhere on the card */
+.landmark-card:hover .landmark-img img,
+.landmark-card:focus-visible .landmark-img img {
+  transform: scale(1.12);
 }
 
 /* shown when a photo is missing */
