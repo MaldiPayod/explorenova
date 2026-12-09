@@ -56,7 +56,6 @@
     return link;
   }
 
-  
   function creditLabel(url) {
     try {
       const host = new URL(url).hostname.replace(/^www\./, "");
@@ -73,6 +72,27 @@
     credit.hidden = !(item.image && item.imageCredit);
     if (credit.hidden) return;
     credit.append("Photo: ", makeLink(creditLabel(item.imageCredit) + " \u2197", item.imageCredit, "modal-credit-link"));
+  }
+
+  function fillLocation(item) {
+    fillBlock(
+      place,
+      "Location",
+      [item.address, item.barangay].filter(Boolean).join(", "),
+    );
+    if (!item.map) return;
+
+    if (!place.childElementCount) {
+      const heading = document.createElement("strong");
+      heading.textContent = "Location";
+      place.append(heading);
+      place.hidden = false;
+    }
+
+    const links = document.createElement("div");
+    links.className = "modal-links";
+    links.append(makeLink("Open in Google Maps \u2197", item.map));
+    place.append(links);
   }
 
   function fillContact(item) {
@@ -109,11 +129,7 @@
 
     fillCredit(item);
     fillBlock(info, "About", item.info);
-    fillBlock(
-      place,
-      "Location",
-      [item.address, item.barangay].filter(Boolean).join(", "),
-    );
+    fillLocation(item);
     fillContact(item);
 
     modal.classList.remove("hidden");
