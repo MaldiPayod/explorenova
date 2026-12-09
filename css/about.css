@@ -1,99 +1,149 @@
-/* (bandola)
-*/
+/* bandola */
 
-#brgy-sections {
-  width: 100%;
-  display: grid;
-  gap: var(--space-3);
-  margin-block: var(--space-3);
+#about-intro {
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
 }
 
-.brgy-novaliches,
-.brgy-monica,
-.brgy-novaliches-proper {
+.brgy-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.brgy-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space-3);
+}
+
+.brgy-card img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.brgy-body {
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  text-align: center;
+}
+
+.brgy-body h3 {
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.brgy-body p {
   font-size: var(--text-base);
+  color: var(--color-text);
+  max-width: 100%;
+  margin: 0;
 }
 
-#brgy-sections .text {
-  text-align: justify;
-  margin-inline: auto;
-  padding: 0.5rem;
+.brgy-pop {
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
 }
 
-.brgy-novaliches .pic,
-.brgy-monica .pic,
-.brgy-novaliches-proper .pic {
-  width: 100%;
-  height: 240px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: var(--radius);
-  display: block;
+.brgy-pop span {
+  color: var(--color-primary);
 }
 
-.brgy-novaliches .pic {
-  background-image: url("https://i.ibb.co/GfqfHM97/bayan-novaliches3-972x554.jpg");
+.brgy-media {
+  margin: 0;
 }
 
-.brgy-monica .pic {
-  background-image: url("https://i.ibb.co/d4xD2DDd/d1-ZRKZQ56s-FF7-Q7-DSe-Pmvh-F8-Wete-Ex-Cdb-I9d-Ki-WQr-Lmyj-Jj-Kn-UGZGt-Rd4-VMym5-URd-NZPPLWih-Oko0qwmbanms.jpg");
+.brgy-source {
+  padding: 0.4rem var(--space-4);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-align: right;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.brgy-novaliches-proper .pic {
-  background-image: url("https://i.ibb.co/YF08jLhH/g-DAJA6d-F-q3-FVl91-Ow-Vw-B9-TCl-Jr-Xz-LZk-Vwk-PJwiz-QI9-PIpq-HIL8-MYf-N3-Yc-EUbi-Wd-Je-Dez6g-VJg-KZ0-VYSHN.jpg");
+.brgy-source a {
+  color: var(--color-muted);
+  text-decoration: underline;
 }
 
-/* Video click-to-play container */
-#intro-video {
-  width: 100%;
-  max-width: 900px;
-  aspect-ratio: 16 / 9;
-  margin: var(--space-3) auto;
-  border-radius: var(--radius);
-  overflow: hidden;
+.brgy-source a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .brgy-source {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (max-width: 600px) {
+  .brgy-card img {
+    height: 220px;
+  }
+
+  .brgy-body {
+    padding: var(--space-3);
+  }
+}
+
+/* @@@@@@@@@@@@ population @@@@@@@@@@@@@@*/
+#brgy-stats {
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* @@@@@@@@@@@@ not auto YT vid @@@@@@@@@@@@*/
+#intro-video {
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .video-thumbnail {
   position: relative;
-  width: 100%;
-  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
   cursor: pointer;
+  box-shadow: var(--shadow);
 }
 
 .video-thumbnail img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
 .video-thumbnail button {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 0.85rem 1.75rem;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 999px;
   background: var(--color-primary);
   color: var(--color-primary-text);
-  border: none;
-  border-radius: var(--radius);
   font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
 }
 
 #intro-video iframe {
   width: 100%;
-  height: 100%;
-  border: none;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
 }

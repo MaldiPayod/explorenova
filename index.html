@@ -10,11 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
 
-  <!-- CSS: each member edits ONLY their own file. base.css loads first.
-       PAYOD: define colors as CSS variables (:root) in base.css from day 1,
-       so Aragon can add the dark theme later without rewriting everyone's CSS. -->
-  <link rel="stylesheet" href="css/base.css"> <!-- PAYOD: colors, fonts -->
-  <link rel="stylesheet" href="css/navbar.css"> <!-- ARAGON: navbar, welcome section -->
+  <link rel="stylesheet" href="css/base.css"> <!-- PAYOD -->
+  <link rel="stylesheet" href="css/navbar.css"> <!-- ARAGON -->
   <link rel="stylesheet" href="css/about.css"> <!-- BANDOLA -->
   <link rel="stylesheet" href="css/landmarks.css"> <!-- GARCIA -->
   <link rel="stylesheet" href="css/businesses.css"> <!-- NOGUET -->
@@ -25,9 +22,7 @@
 
 <body>
 
-  <!-- ============ NAVBAR (ARAGON) ============
-       single-page site: every link is an anchor (#id) that scrolls to a section.
-       TODO: sticky position, clickable logo (back to #home) -->
+  <!--============NAVBAR (ARAGON)============-->
   <header id="navbar">
     <a href="#home" class="logo">ExploreNova</a>
     <button id="menu-toggle" aria-label="Open menu">&#9776;</button>
@@ -37,108 +32,132 @@
       <a href="#businesses">Businesses</a>
       <a href="#contact">Contact</a>
     </nav>
-    <!-- DARK MODE: do this LAST (Aragon). toggles a data-theme attribute in theme.js -->
-    <button id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
+    <button id="theme-toggle" aria-label="Toggle dark mode">☼</button>
   </header>
 
   <main>
 
-    <!-- ============ HERO (ARAGON) ============
-         TODO: background image, headline, short welcome text,
-         and an "Explore More" button that scrolls to #about -->
-    <section id="home">
-      <h1>Novaliches, Quezon City</h1>
-      <p><!-- TODO: welcome text --></p>
-      <a href="#about" class="btn">Explore More</a>
+    <!-- ============ HERO (ARAGON) ============ -->
+    <section id="home" class="section">
+      <div class="container">
+        <h1>Novaliches, Quezon City</h1>
+        <p>
+          Discover the vibrant communities, historic landmarks, and trusted local businesses across
+          Novaliches—reimagined in one clean, modern guide.
+        </p>
+        <a href="#about" class="btn">Explore More</a>
+      </div>
     </section>
 
-    <!-- ============ ABOUT (ARAGON + BANDOLA) ============
-         1. ARAGON: #about-intro = short about/history of Novaliches in your own
-         words. Say clearly that Novaliches is a broad area made of many
-         barangays, and this site features three of them (mentioned sa baba).
-         2. BANDOLA: #brgy-sections = one clear block per barangay (Gulod,
-         San Bartolome, Novaliches Proper). The barangay blocks have NO
-         stats of their own. After the last block, #brgy-stats shows ONE
-         stat: the combined population of the three barangays (the sum),
-         with source and year. Let about.js add up the population numbers
-         from the array instead of typing the total by hand, so it stays
-         correct if a number changes. DONT COPY PASTE FROM THE ORIGINAL WEBSITE. -->
-    <section id="about">
-      <h2>About Novaliches</h2>
-      <div id="about-intro"></div> <!-- ARAGON -->
-
-      <div id="brgy-sections">
-        <div class="card brgy-novaliches">
-          <h1>Barangay Novaliches</h1>
-          <div class="pic"></div>
-          <div class="text">Barangay Novaliches is a residential and commercial community located in Quezon City, Metro
-            Manila. It serves as a center for various local activities, businesses, and public services that cater to
-            the needs of its residents. The barangay contributes to the development of the surrounding community through
-            local governance, infrastructure, and community-based programs. Its accessibility to commercial
-            establishments and essential services
-            makes it an important part of the Novaliches area.</div>
-        </div>
-        <div class="card brgy-monica">
-          <h1>Barangay Monica</h1>
-          <div class="pic"></div>
-          <div class="text">Barangay Santa Monica is a residential community situated in Novaliches, Quezon City, Metro
-            Manila. It is home to various residential neighborhoods, commercial establishments, and local facilities
-            that provide essential services to its residents. The barangay supports community development through local
-            governance, public services, infrastructure improvements, and community-based initiatives. Its accessibility
-            to nearby commercial areas, educational institutions, and religious establishments contributes to the daily
-            activities and convenience of the local population. Through its community programs and public initiatives,
-            Barangay Santa Monica continues to prom
-            ote a safe, or
-            ganized, and progressive environment for its residents.</div>
-        </div>
-        <div class="card brgy-novaliches-proper">
-          <h1>Barangay Novaliches (Proper)</h1>
-          <div class="pic"></div>
-          <div class="text">Barangay Novaliches Proper is an established community located in the Novaliches district of
-            Quezon City, Metro Manila. It is characterized by a combination of residential areas, commercial
-            establishments, and public facilities that support the everyday needs of its population. The barangay plays
-            an important role in maintaining local services, promoting community participation, and implementing
-            programs that contribute to public welfare and development. Its strategic location provides residents with
-            access to transportation, markets, educational institutions, and other essential establishments. Through
-            effective local governance and community involvement, Barangay Novaliches Proper cont
-            ributes to the continued g
-            rowth and development of the Novaliches area.</div>
+    <!-- ============ ABOUT (BANDOLA) ============-->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Novaliches</h2>
+        <div id="about-intro">
+          <p>
+            Novaliches is a large, bustling district in northern Quezon City composed of numerous residential and
+            commercial barangays. Originally founded as a town in the 19th century before becoming part of Quezon City,
+            it has grown into a major urban hub. To keep this guide clear and focused, we feature four interconnected
+            barangays along the heart of the district: <strong>San Bartolome</strong>, <strong>Gulod</strong>,
+            <strong>Santa Monica</strong>, and <strong>Novaliches Proper</strong>.
+          </p>
         </div>
 
-      </div> <!-- BANDOLA: one block per barangay -->
-      <div id="brgy-stats">
+        <div id="brgy-sections" class="brgy-grid">
+          <article class="card brgy-card" data-brgy="san-bartolome">
+            <figure class="brgy-media">
+              <img src="images/barangays/san-bartolome.jpg" alt="Barangay San Bartolome">
+              <figcaption class="brgy-source">
+                Photo source: <a href="https://share.google/mqR7jXsItHHQcudMq" target="_blank" rel="noopener">Google</a>
+              </figcaption>
+            </figure>
+            <div class="brgy-body">
+              <h3>Barangay San Bartolome</h3>
+              <p>
+                Barangay San Bartolome is one of the established communities in Novaliches, Quezon City. It is known for
+                its educational institutions, religious landmarks, and commercial establishments. Some of its notable
+                landmarks include SM City Novaliches, San Bartolome de Novaliches Parish, and the Quezon City University
+                – San Bartolome Campus. Historically, the area was once part of Novaliches' agricultural lands before
+                developing into a more urbanized community with residential subdivisions, schools, and industrial
+                establishments. </p>
+              <div class="brgy-pop" id="pop-san-bartolome"></div>
+            </div>
+          </article>
 
+          <article class="card brgy-card" data-brgy="gulod">
+            <figure class="brgy-media">
+              <img src="images/barangays/gulod.jpg" alt="Barangay Gulod">
+              <figcaption class="brgy-source">
+                Photo source: <a href="https://share.google/pHnXrpZuXp4ydhA6V" target="_blank" rel="noopener">Google</a>
+              </figcaption>
+            </figure>
+            <div class="brgy-body">
+              <h3>Barangay Gulod</h3>
+              <p>
+                Barangay Gulod is a residential community located in the Novaliches area of Quezon City. Its name,
+                Gulod, means “uphill” in Filipino. It is known for its close-knit neighborhoods, residential
+                subdivisions, and active community associations. Historically, Novaliches, including Gulod, was part of
+                an agricultural area that supplied fruits, vegetables, eggs, and meat to nearby communities. Today, it
+                is more developed, with schools, local businesses, and community facilities. </p>
+              <div class="brgy-pop" id="pop-gulod"></div>
+            </div>
+          </article>
 
-      </div> <!-- BANDOLA: ONE combined population (sum of the 3) -->
+          <article class="card brgy-card" data-brgy="santa-monica">
+            <figure class="brgy-media">
+              <img src="images/barangays/santa-monica.jpg" alt="Barangay Santa Monica">
+              <figcaption class="brgy-source">
+                Photo source: <a href="https://share.google/YNDbe4QyWOKBmF51H" target="_blank" rel="noopener">Google</a>
+              </figcaption>
+            </figure>
+            <div class="brgy-body">
+              <h3>Barangay Santa Monica</h3>
+              <p>
+                Barangay Santa Monica is a residential community situated in Novaliches, Quezon City. Home to various
+                neighborhoods, commercial establishments, and educational and religious facilities, it continues to
+                promote a safe, organized, and progressive environment for its residents.
+              </p>
+              <div class="brgy-pop" id="pop-santa-monica"></div>
+            </div>
+          </article>
 
-      <!-- BANDOLA: ONE video only (youtu.be/CL4-GEwyDPM). Click-to-play:
-           show a thumbnail first, load the iframe on click, no autoplay.
-           Verify that it is about Novaliches and credit the creator. -->
+          <article class="card brgy-card" data-brgy="novaliches-proper">
+            <figure class="brgy-media">
+              <img src="images/barangays/novaliches-proper.jpg" alt="Barangay Novaliches Proper">
+              <figcaption class="brgy-source">
+                Photo source: <a href="https://share.google/AHE993V1gCqiwpB3Q" target="_blank" rel="noopener">Google</a>
+              </figcaption>
+            </figure>
+            <div class="brgy-body">
+              <h3>Barangay Novaliches Proper</h3>
+              <p>
+                Barangay Novaliches Proper is an established community at the commercial center of the Novaliches
+                district. With major transport terminals, public markets, and civic landmarks, it connects residents to
+                essential services and supports the continued growth of the area.
+              </p>
+              <div class="brgy-pop" id="pop-novaliches-proper"></div>
+            </div>
+          </article>
+        </div>
 
+        <div id="brgy-stats"></div>
 
-      <div id="intro-video">
-        <div class="video-thumbnail" onclick="loadVideo()">
-          <img src="https://img.youtube.com/vi/CL4-GEwyDPM/hqdefault.jpg" alt="Novaliches video thumbnail">
-          <button type="button">▶ Play Video</button>
+        <div id="intro-video">
+          <div class="video-thumbnail" onclick="loadVideo()">
+            <img src="https://img.youtube.com/vi/CL4-GEwyDPM/hqdefault.jpg" alt="Novaliches video thumbnail">
+            <button type="button">▶ Play Video</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ LANDMARKS (GARCIA) ============
-         TODO: at least 5 famous places overall (not per barangay), each a card with picture, name,
-         barangay label, and a 1-2 sentence teaser. Clicking a card opens the
-         shared pop-up (see modal below, kay palmiano). Cards are built by JS from the data
-         array in js/landmarks.js, not typed here. -->
+    <!-- ============ LANDMARKS (GARCIA) ============ -->
     <section id="landmarks">
       <h2>Landmarks</h2>
       <div id="landmarks-grid"></div>
     </section>
 
-    <!-- ============ BUSINESSES (NOGUET) ============
-         TODO: our own verified list, at least 5 businesses.
-         Search bar filters by name, cards filter by category.
-         Edit the cards to match YOUR categories (data-category must match
-         the "category" field in js/businesses.js). -->
+    <!-- ============ BUSINESSES (NOGUET) ============ -->
     <section id="businesses">
       <h2>Businesses</h2>
       <input id="business-search" type="search" placeholder="Search a business...">
@@ -153,13 +172,10 @@
       <div id="business-list"></div>
     </section>
 
-    <!-- ============ CONTACT (PALMIANO) ============
-         General inquiry for the WEBSITE (questions, suggestions, corrections),
-         not for the businesses. Fields: name, email, message, with a
-         validation message under each (contact.js). The form is demo only
-         (no server). Dev contacts: use a group email or links we all agree on -->
+    <!-- ============ CONTACT (PALMIANO) ============ -->
     <section id="contact">
       <h2>Contact</h2>
+      <p>Questions or feedback about the site? Reach out to our team</p>
       <form id="contact-form" novalidate>
         <label for="name">Name</label>
         <input type="text" id="name" required>
@@ -176,18 +192,11 @@
         <button type="submit">Send message</button>
         <p id="form-success" class="success-msg" aria-live="polite"></p>
       </form>
-      <div id="dev-contacts"></div>
     </section>
 
   </main>
 
-  <!-- ============ SHARED POP-UP (NOGUET) ============
-       ONE modal for BOTH landmarks and businesses. openModal(item) in modal.js
-       fills these ids from a data object, so both data files must use the
-       same field names:
-         { id, name, category, barangay, image, info, address, contact, video }
-       Fields can be empty (video is optional). Needs: Back button, close on
-       background click and Esc key, scrollable body. -->
+  <!-- ============ SHARED POP-UP (NOGUET) ============ -->
   <div id="info-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button id="modal-back">&larr; Back</button>
@@ -200,20 +209,55 @@
     </div>
   </div>
 
-  <!-- ============ FOOTER (PALMIANO) ============
-       TODO: copyright line, group name (NovaYan!), "Redesigned from
-       novalichesqc.com", credits for images/fonts/video, and
-       "Business details verified via Google Maps, last checked: [date]". -->
-  <footer id="footer"></footer>
-  <button id="back-to-top" aria-label="Back to top">&uarr;</button> <!-- ARAGON -->
+  <!-- ============ FOOTER (PALMIANO) ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>ExploreNova</h3>
+        <p>Your local guide to Novaliches landmarks, history, and businesses.</p>
+      </div>
 
-  <!-- SCRIPTS: order matters. Data files first, then modal, then the rest. -->
-  <script src="js/landmarks.js"></script> <!-- GARCIA: landmarks data + cards -->
-  <script src="js/businesses.js"></script> <!-- NOGUET: business data + search + filter -->
-  <script src="js/modal.js"></script> <!-- NOGUET: openModal(item) -->
-  <script src="js/about.js"></script> <!-- BANDOLA: stats, video click-to-play -->
-  <script src="js/contact.js"></script> <!-- PALMIANO: form validation -->
-  <script src="js/theme.js"></script> <!-- ARAGON: menu, back-to-top, dark mode (last) -->
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#landmarks">Landmarks</a></li>
+          <li><a href="#businesses">Businesses</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div id="dev-contacts" class="footer-devs">
+        <h4>Meet the Developers</h4>
+        <p>
+          Email: <a href="mailto:explorenova.dev@gmail.com">explorenova.dev@gmail.com</a>
+        </p>
+        <p>
+          GitHub: <a href="https://github.com/maldipayod/explorenova" target="_blank" rel="noopener">ExploreNova
+            Repository</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 ExploreNova Team (BSIT-1D). All rights reserved.</p>
+        <p class="footer-disclaimer">
+          Educational project inspired by <a href="https://novalichesqc.com" target="_blank" rel="noopener">Novaliches
+            Quezon City</a>.
+          All trademarks, photos, and external references belong to their respective owners.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landmarks.js"></script> 
+  <script src="js/businesses.js"></script>
+  <script src="js/modal.js"></script> 
+  <script src="js/about.js"></script> 
+  <script src="js/contact.js"></script> 
+  <script src="js/theme.js"></script>
 </body>
 
 </html>

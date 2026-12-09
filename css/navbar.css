@@ -1,1 +1,153 @@
+/* aragon */
 
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--navbar-height);
+  padding: 0.75rem 2rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  transition:
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+#navbar .logo {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+#nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+#nav-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+#nav-links a:hover {
+  color: var(--color-primary);
+}
+
+/* HERO SECTION (Day & Night Mode Image Switch) */
+#home {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(14, 90, 110, 0.92) 0%,
+      rgba(14, 90, 110, 0.35) 60%,
+      rgba(14, 90, 110, 0.1) 100%
+    ),
+    url("../images/hero/hero-day.png");
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.3s ease;
+}
+
+:root[data-theme="dark"] #home {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(12, 26, 32, 0.94) 0%,
+      rgba(12, 26, 32, 0.5) 60%,
+      rgba(12, 26, 32, 0.2) 100%
+    ),
+    url("../images/hero/hero-night.png");
+}
+
+#home h1 {
+  color: #ffffff;
+  margin-bottom: var(--space-1);
+}
+
+#home p {
+  color: #e6eff2;
+  margin-bottom: var(--space-3);
+  max-width: 50ch;
+}
+
+#home .btn {
+  background-color: #ffffff;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] #home .btn {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+#theme-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  transition:
+    transform var(--transition),
+    background var(--transition);
+}
+
+#theme-toggle:hover {
+  transform: rotate(30deg);
+}
+
+#menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  #navbar {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  #menu-toggle {
+    display: block;
+    margin-left: auto;
+    margin-right: 0.5rem;
+  }
+
+  #nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  #nav-links.open {
+    display: flex;
+  }
+}

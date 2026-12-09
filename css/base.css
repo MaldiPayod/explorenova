@@ -1,9 +1,4 @@
-/* (Payod)
-
-   shared variables, typography, layout.
-   other css files should USE these variables, not ti redefine.
-   for dark mode: theme.js sets data-theme="dark" on <html>.
-*/
+/* payod*/
 
 /* @@@@@@@@@@ 1. variables (shared design ng grouppp) @@@@@@@@@@ */
 :root {
@@ -30,7 +25,7 @@
   --text-2xl: clamp(2rem, 5vw, 3.25rem);
 
   /* spacing, shape, motion */
-  --space-1: .5rem;
+  --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 3rem;
@@ -134,6 +129,7 @@ a {
 .section {
   padding-block: var(--space-5);
 }
+
 .section-title {
   text-align: center;
   margin-bottom: var(--space-4);

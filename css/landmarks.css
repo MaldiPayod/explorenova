@@ -1,4 +1,4 @@
-/* (Garcia) landmarks section.*/
+/* garcia */
 
 #landmarks {
   width: min(100% - 2rem, var(--max-width));
@@ -89,7 +89,11 @@
 .landmark-img.no-image {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
   color: var(--color-primary-text);
   font-size: var(--text-sm);
 }

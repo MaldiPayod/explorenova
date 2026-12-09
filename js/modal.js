@@ -1,3 +1,5 @@
+// noguet
+
 (function () {
   const modal = document.getElementById("info-modal");
   if (!modal) return;
@@ -82,12 +84,17 @@
     }
 
     fillBlock(info, "About", item.info);
-    fillBlock(place, "Location", [item.address, item.barangay].filter(Boolean).join(", "));
+    fillBlock(
+      place,
+      "Location",
+      [item.address, item.barangay].filter(Boolean).join(", "),
+    );
     fillContact(item);
 
     modal.classList.remove("hidden");
     if (!document.body.classList.contains("modal-open")) {
-      const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+      const scrollbar =
+        window.innerWidth - document.documentElement.clientWidth;
       document.body.style.paddingRight = scrollbar + "px";
     }
     document.body.classList.add("modal-open");
@@ -99,7 +106,8 @@
     modal.classList.add("hidden");
     document.body.classList.remove("modal-open");
     document.body.style.paddingRight = "";
-    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+    if (lastFocused && document.contains(lastFocused))
+      lastFocused.focus({ preventScroll: true });
   }
 
   backButton.addEventListener("click", closeModal);

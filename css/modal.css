@@ -1,3 +1,5 @@
+/* noguet */
+
 .modal {
   position: fixed;
   inset: 0;
@@ -26,7 +28,7 @@
 .modal-box {
   width: min(100%, 560px);
   max-height: 90vh;
-  max-height: 90dvh; 
+  max-height: 90dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-3);
@@ -43,7 +45,7 @@
 }
 
 #modal-back {
-  position: sticky; 
+  position: sticky;
   top: 0;
   z-index: 1;
   min-height: 44px;
@@ -95,7 +97,7 @@
 #modal-info p,
 #modal-location p,
 #modal-contact p {
-  white-space: pre-line; 
+  white-space: pre-line;
 }
 
 .modal-links {

@@ -1,3 +1,5 @@
+/* noguet */
+
 #businesses {
   width: min(100% - 2rem, var(--max-width));
   margin-inline: auto;
@@ -50,7 +52,7 @@
 
 #business-list {
   display: grid;
-  align-content: start; 
+  align-content: start;
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
@@ -116,7 +118,7 @@
   font-size: var(--text-sm);
 }
 .business-more {
-  margin-top: auto; 
+  margin-top: auto;
   font-size: var(--text-sm);
 }
 
