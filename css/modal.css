@@ -88,6 +88,18 @@
   display: none;
 }
 
+.modal-credit {
+  margin: calc(var(--space-1) * -1) 0 var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+.modal-credit[hidden] {
+  display: none;
+}
+.modal-credit-link {
+  color: var(--color-muted);
+}
+
 #modal-info,
 #modal-location,
 #modal-contact {
